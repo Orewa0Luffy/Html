@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - CSE Portfolio</title>
+    <style>
+        /* Reset and Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; transition: background 0.3s, color 0.3s; }
+        .dark-mode { background: #121212; color: #e0e0e0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #ddd; }
+        .dark-mode header { border-bottom: 1px solid #444; }
+        .logo { font-size: 1.5em; font-weight: bold; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-left: 20px; }
+        nav a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        nav a:hover { color: #4CAF50; }
+        #dark-mode-toggle { cursor: pointer; font-size: 1.2em; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 100px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .hero h1 { font-size: 3em; margin-bottom: 10px; }
+        .hero p { font-size: 1.2em; }
+        .profile-img { width: 150px; height: 150px; border-radius: 50%; margin: 20px auto; border: 5px solid white; }
+
+        /* Sections */
+        section { padding: 60px 0; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.5em; }
+        .skills, .projects { display: flex; flex-wrap: wrap; justify-content: center; }
+        .skill, .project { background: white; margin: 10px; padding: 20px; border-radius: 8px; width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .dark-mode .skill, .dark-mode .project { background: #1e1e1e; }
+        .skill:hover, .project:hover { transform: translateY(-5px); }
+        .project img { width: 100%; height: 200px; object-fit: cover; border-radius: 5px; }
+        .code-snippet { background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: 'Courier New', monospace; margin-top: 10px; }
+        .dark-mode .code-snippet { background: #333; }
+
+        /* Footer */
+        footer { text-align: center; padding: 20px; background: #333; color: white; }
+        .dark-mode footer { background: #000; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Your Name</div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div id="dark-mode-toggle">🌙</div>
+    </header>
+
+    <section class="hero">
+        <img src="your-profile-pic.jpg" alt="Profile Picture" class="profile-img">
+        <h1>B.Tech CSE Student</h1>
+        <p>Passionate about coding, AI, and building innovative solutions.</p>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <p>I'm a final-year B.Tech CSE student at [Your College], specializing in software development and machine learning. I love solving real-world problems through code.</p>
+    </section>
+
+    <section id="skills" class="container">
+        <h2>Skills</h2>
+        <div class="skills">
+            <div class="skill">
+                <h3>Programming Languages</h3>
+                <p>Python, Java, C++, JavaScript</p>
+                <div class="code-snippet">print("Hello, World!")</div>
+            </div>
+            <div class="skill">
+                <h3>Tools & Frameworks</h3>
+                <p>React, Node.js, Git, Docker</p>
+            </div>
+            <div class="skill">
+                <h3>Databases</h3>
+                <p>MySQL, MongoDB</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="project">
+                <img src="project1.jpg" alt="Project 1">
+                <h3>AI Chatbot</h3>
+                <p>Built a chatbot using Python and TensorFlow for customer support.</p>
+                <a href="https://github.com/yourusername/project1">View on GitHub</a>
+            </div>
+            <div class="project">
+                <img src="project2.jpg" alt="Project 2">
+                <h3>E-Commerce Website</h3>
+                <p>Full-stack app with React and Node.js.</p>
+                <a href="https://github.com/yourusername/project2">View on GitHub</a>
+            </div>
+            <div class="project">
+                <img src="project3.jpg" alt="Project 3">
+                <h3>Data Visualization Tool</h3>
+                <p>Interactive dashboard using D3.js.</p>
+                <a href="https://github.com/yourusername/project3">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact</h2>
+        <p>Email: your.email@example.com | LinkedIn: linkedin.com/in/yourprofile | GitHub: github.com/yourusername</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Your Name. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const toggle = document.getElementById('dark-mode-toggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
